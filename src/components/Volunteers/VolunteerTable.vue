@@ -35,19 +35,19 @@
           
           <button
             @click="$emit('new')"
-            class="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-colors flex items-center space-x-2"
+            class="bg-purple-800 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-colors flex items-center space-x-2"
           >
            
             <span>Add Volunteer</span>
           </button>
-          
+<!--           
           <button
             @click="$emit('send campaign')"
             class="bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition-colors flex items-center space-x-2"
           >
         
             <span>Send Campaign</span>
-          </button>
+          </button> -->
         </div>
       </div>
       

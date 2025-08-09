@@ -115,7 +115,7 @@
           <button
             type="submit"
             :disabled="isSubmitting"
-            class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+            class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
           >
             {{ isSubmitting ? 'Saving...' : (volunteer.id ? 'Update' : 'Save') }}
           </button>

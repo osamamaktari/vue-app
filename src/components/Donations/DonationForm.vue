@@ -102,7 +102,7 @@
         <div class="flex justify-between pt-4">
           <button
             type="submit"
-            class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+            class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
           >
             {{ localForm.id ? 'Update' : 'Save' }}
           </button>

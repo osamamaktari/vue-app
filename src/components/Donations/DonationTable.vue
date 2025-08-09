@@ -38,7 +38,7 @@
           
           <button
             @click="$emit('new')"
-            class="bg-blue-600 text-white px-6  rounded-full hover:bg-blue-700 transition-colors flex items-center space-x-2"
+            class="bg-purple-800 text-white px-6  rounded-full hover:bg-purple-700 transition-colors flex items-center space-x-2"
           >
           
             <span>Add Donation</span>

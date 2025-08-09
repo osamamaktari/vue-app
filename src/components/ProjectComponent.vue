@@ -23,7 +23,7 @@
             <td class="py-3 px-4">{{ project.impact }}</td>
             <td class="py-3 px-4">
               <div class="w-full bg-gray-200 rounded-full h-3">
-                <div class="bg-blue-600 h-3 rounded-full" :style="`width: ${project.progress}%`"></div>
+                <div class="bg-purple-600 h-3 rounded-full" :style="`width: ${project.progress}%`"></div>
               </div>
               <span class="text-sm text-gray-600">{{ project.progress }}%</span>
             </td>

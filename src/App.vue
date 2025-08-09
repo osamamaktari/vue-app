@@ -1,3 +1,20 @@
+
+
+<template>
+<div  class="min-h-screen flex flex-col">
+ 
+<HeaderComponent/>
+ 
+<ToastComponent/>
+<RouterView></RouterView>
+<SidebarComponent/>
+
+<FooterComponent/>
+</div>
+</template>
+
+
+
 <script  >
 
 import HeaderComponent from './components/HeaderComponent.vue';
@@ -21,20 +38,8 @@ export default {
 
 
   }
-  ,
+ 
+}
 
-};
+;
 </script>
-
-<template>
-<div  class="min-h-screen flex flex-col">
-  
-<HeaderComponent/>
-
-<ToastComponent/>
-<RouterView></RouterView>
-<SidebarComponent/>
-
-<FooterComponent/>
-</div>
-</template>

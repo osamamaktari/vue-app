@@ -64,7 +64,7 @@ function tabClass(tab) {
   return [
     'px-4 py-1 rounded-full text-sm font-medium transition-all',
     activeTab.value === tab
-      ? 'bg-blue-600 text-white'
+      ? 'bg-purple-600 text-white'
       : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
   ]
 }
