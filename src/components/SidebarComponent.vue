@@ -9,7 +9,7 @@
    
         
             <div class=" ps-4 flex  flex-col  md:flex-row md:items-center md:justify-evenly md:ps-0  md:p-4">
-                <img class="w-8 h-8  mb-2   rounded-lg flex items-center justify-center " src="../assets/img/WASL-LOGO-RGB-ICON.png" alt="logo">
+                <img class="sm:hidden  w-8 h-8  mb-2   rounded-lg flex items-center justify-center " src="../assets/img/WASL-LOGO-RGB-ICON.png" alt="logo">
 
                  <sidebar-toggle-component  @toggle="toggleSidebar"/>
             </div>

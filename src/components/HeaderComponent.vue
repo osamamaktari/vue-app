@@ -3,6 +3,7 @@
 <template >
 
 
+
     
 <NavbarComponent/>
 
@@ -11,6 +12,7 @@
 
 <script>
 import NavbarComponent from './NavbarComponent.vue';
+
 export default {
 
 components: {
