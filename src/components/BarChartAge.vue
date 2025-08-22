@@ -54,7 +54,7 @@ const chartData = computed(() => {
   }
 
   return {
-    labels: props.data.map(item => item.ageGroup),
+    labels: props.data.map(item => item.age_group),
     datasets: [
       {
         label: 'Donation quantity',

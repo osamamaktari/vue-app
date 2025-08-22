@@ -37,41 +37,10 @@
   </div>
 </template>
 
-<!-- <script setup>
-import { ref, onMounted } from 'vue'
-import data from '../data/projects.json' // Adjust the path as necessary
 
-const projects = ref([])
-
-onMounted(() => {
-  projects.value = data
-})
-
-function statusClass(status) {
-  return {
-    'text-green-600 font-semibold': status === 'Completed',
-    'text-yellow-500 font-semibold': status === 'Ongoing',
-    'text-red-500 font-semibold': status === 'Paused'
-  }
-}
-</script> -->
 
 <script setup>
-// import { ref, onMounted } from 'vue'
 
-// const projects = ref([])
-
-// onMounted(async () => {
-//   try {
-//     const response = await fetch('http://localhost/capstone4-mvc/public/projects') 
-//     if (!response.ok) {
-//       throw new Error('Failed to fetch projects.json')
-//     }
-//     projects.value = await response.json()
-//   } catch (error) {
-//     console.error('Error loading projects:', error)
-//   }
-// })
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
 

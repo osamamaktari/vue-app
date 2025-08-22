@@ -14,7 +14,7 @@
       <div class="bg-white p-6 rounded-2xl shadow-md">
         <h3 class="font-semibold mb-4 text-gray-700">Donor Growth Over Time</h3>
         <div class="h-80">
-          <LineChart v-if="chartData.donorGrowth.length > 0" :data="chartData.donorGrowth" />
+          <LineChart v-if="chartData.donor_growth.length > 0" :data="chartData.donor_growth" />
           <div v-else class="flex items-center justify-center h-full text-gray-500">
             No data available
           </div>
@@ -25,7 +25,7 @@
       <div class="bg-white p-6 rounded-2xl shadow-md">
         <h3 class="font-semibold mb-4 text-gray-700">Donations by Age Group</h3>
         <div class="h-80">
-          <BarChartAge v-if="chartData.donationByAge.length > 0" :data="chartData.donationByAge" />
+          <BarChartAge v-if="chartData.donation_by_age.length > 0" :data="chartData.donation_by_age" />
           <div v-else class="flex items-center justify-center h-full text-gray-500">
             No data available
           </div>
@@ -36,7 +36,7 @@
       <div class="bg-white p-6 rounded-2xl shadow-md">
         <h3 class="font-semibold mb-4 text-gray-700">Donations by Region</h3>
         <div class="h-80">
-          <BarChartRegion v-if="chartData.donationByRegion.length > 0" :data="chartData.donationByRegion" />
+          <BarChartRegion v-if="chartData.donation_by_region.length > 0" :data="chartData.donation_by_region" />
           <div v-else class="flex items-center justify-center h-full text-gray-500">
             No data available
           </div>
@@ -47,7 +47,7 @@
       <div class="bg-white p-6 rounded-2xl shadow-md">
         <h3 class="font-semibold mb-4 text-gray-700">Visitor Engagement</h3>
         <div class="h-80">
-          <PieChartVisitors v-if="chartData.visitorStats.length > 0" :data="chartData.visitorStats" />
+          <PieChartVisitors v-if="chartData.visitor_stats.length > 0" :data="chartData.visitor_stats" />
           <div v-else class="flex items-center justify-center h-full text-gray-500">
             No data available
           </div>
@@ -58,7 +58,7 @@
       <div class="bg-white p-6 rounded-2xl shadow-md">
         <h3 class="font-semibold mb-4 text-gray-700">Top Visited Pages</h3>
         <div class="h-80">
-          <BarChartPages v-if="chartData.topVisitedPages.length > 0" :data="chartData.topVisitedPages" />
+          <BarChartPages v-if="chartData.top_visited_pages.length > 0" :data="chartData.top_visited_pages" />
           <div v-else class="flex items-center justify-center h-full text-gray-500">
             No data available
           </div>
@@ -84,11 +84,11 @@ const isLoading = ref(true)
 
 // البيانات التفاعلية
 const chartData = reactive({
-  donorGrowth: [],
-  donationByAge: [],
-  donationByRegion: [],
-  visitorStats: [],
-  topVisitedPages: []
+  donor_growth: [],
+  donation_by_age: [],
+  donation_by_region: [],
+  visitor_stats: [],
+  top_visited_pages: []
 })
 
 // دالة تحميل البيانات
@@ -100,11 +100,11 @@ const loadAnalyticsData = async () => {
     // Object.assign(chartData, importedData)
     
     // الطريقة الثانية: fetch من ملف JSON (للملفات في public folder)
-    const response = await fetch('/analyticsData.json')
+    const response = await fetch('http://localhost/capstone4-mvc/public/Analytics')
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`)
     }
-    const data = await response.json()
+    const data  = await response.json()
     
     // تحديث البيانات التفاعلية
     Object.assign(chartData, data)
@@ -119,42 +119,42 @@ const loadAnalyticsData = async () => {
     
     // بيانات احتياطية في حالة فشل التحميل
     const fallbackData = {
-      donorGrowth: [
-        { month: "Jan", count: 50 },
-        { month: "Feb", count: 70 },
-        { month: "Mar", count: 110 },
-        { month: "Apr", count: 160 },
-        { month: "May", count: 200 },
-        { month: "Jun", count: 240 }
-      ],
-      donationByAge: [
-        { ageGroup: "18-25", amount: 7000 },
-        { ageGroup: "26-35", amount: 12000 },
-        { ageGroup: "36-50", amount: 9200 },
-        { ageGroup: "51-65", amount: 5400 },
-        { ageGroup: "65+", amount: 3200 }
-      ],
-      donationByRegion: [
-        { region: "Sana'a", amount: 14000 },
-        { region: "Aden", amount: 10000 },
-        { region: "Taiz", amount: 7000 },
-        { region: "Hadramout", amount: 6000 },
-        { region: "Ibb", amount: 5000 }
-      ],
-      visitorStats: [
-        { name: "Bounce Rate", value: 45 },
-        { name: "Visited Pages", value: 55 }
-      ],
-      topVisitedPages: [
-        { page: "/home", visits: 500 },
-        { page: "/donate", visits: 400 },
-        { page: "/projects", visits: 350 },
-        { page: "/about", visits: 250 },
-        { page: "/contact", visits: 200 }
-      ]
+      // donorGrowth: [
+      //   { month: "Jan", count: 50 },
+      //   { month: "Feb", count: 70 },
+      //   { month: "Mar", count: 110 },
+      //   { month: "Apr", count: 160 },
+      //   { month: "May", count: 200 },
+      //   { month: "Jun", count: 240 }
+      // ],
+      // donation_by_age: [
+      //   { ageGroup: "18-25", amount: 7000 },
+      //   { ageGroup: "26-35", amount: 12000 },
+      //   { ageGroup: "36-50", amount: 9200 },
+      //   { ageGroup: "51-65", amount: 5400 },
+      //   { ageGroup: "65+", amount: 3200 }
+      // ],
+      // donation_by_region: [
+      //   { region: "Sana'a", amount: 14000 },
+      //   { region: "Aden", amount: 10000 },
+      //   { region: "Taiz", amount: 7000 },
+      //   { region: "Hadramout", amount: 6000 },
+      //   { region: "Ibb", amount: 5000 }
+      // ],
+      // visitor_stats: [
+      //   { name: "Bounce Rate", value: 45 },
+      //   { name: "Visited Pages", value: 55 }
+      // ],
+      // top_visited_pages: [
+      //   { page: "/home", visits: 500 },
+      //   { page: "/donate", visits: 400 },
+      //   { page: "/projects", visits: 350 },
+      //   { page: "/about", visits: 250 },
+      //   { page: "/contact", visits: 200 }
+      // ]
     }
     
-    Object.assign(chartData, fallbackData)
+    // Object.assign(chartData, fallbackData)
     console.log('🔄 Using fallback data')
   } finally {
     isLoading.value = false
