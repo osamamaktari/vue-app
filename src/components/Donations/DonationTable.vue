@@ -4,7 +4,7 @@
     <div class="bg-white p-6 rounded-xl shadow-sm">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <!-- Search -->
-        <div class="flex-1 max-w-md">
+        <div class="flex-1   max-w-md">
           <input
             v-model="search"
             type="text"
@@ -17,7 +17,7 @@
         <div class="flex flex-col sm:flex-row gap-3">
           <select 
             v-model="filterStatus" 
-            class="border border-gray-300 px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="border border-gray-300  w-27 h-7 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="">All Statuses</option>
             <option value="Completed">Completed</option>
@@ -26,7 +26,7 @@
           
           <select 
             v-model="filterMethod" 
-            class="border border-gray-300 px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="border border-gray-300 w-25 h-7 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="">All Methods</option>
             <option value="Cash">Cash</option>
@@ -38,7 +38,7 @@
           
           <button
             @click="$emit('new')"
-            class="bg-purple-800 text-white px-6  rounded-full hover:bg-purple-700 transition-colors flex items-center space-x-2"
+            class="bg-blue-800 text-white px-6  rounded-full hover:bg-blue-700 transition-colors flex items-center space-x-2"
           >
           
             <span>Add Donation</span>
@@ -210,8 +210,10 @@ const totalPages = computed(() => {
   return Math.ceil(filteredDonations.value.length / itemsPerPage.value)
 })
 
+
+
 const totalAmount = computed(() => {
-  return filteredDonations.value.reduce((sum, donation) => sum + (donation.amount || 0), 0)
+  return filteredDonations.value.reduce((sum, donation) => sum + Number(donation.amount || 0), 0)
 })
 
 const pendingCount = computed(() => {

@@ -71,7 +71,7 @@ function tabClass(tab) {
 
 onMounted(async () => {
   try {
-    const response = await axios.get('/recent-data.json') 
+    const response = await axios.get('http://localhost/capstone4-mvc/public/EventsDonations') 
     data.value = response.data
   } catch (error) {
     console.error('Failed to fetch data:', error)
