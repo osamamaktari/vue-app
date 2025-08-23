@@ -9,9 +9,10 @@
         <!-- Name Field -->
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-1">
-            Name *
+            Name 
           </label>
           <input
+          
             v-model="localVolunteer.name"
             type="text"
             placeholder="Enter volunteer name"
@@ -19,7 +20,7 @@
               'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500',
               errors.name ? 'border-red-500' : 'border-gray-300'
             ]"
-            @input="clearError('name')"
+            @input="clearError('name'), localVolunteer.name = localVolunteer.name.replace(/[0-9]/g, '')"
           />
           <p v-if="errors.name" class="text-red-500 text-sm mt-1">
             {{ errors.name }}
@@ -29,7 +30,7 @@
         <!-- Email Field -->
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-1">
-            Email *
+            Email 
           </label>
           <input
             v-model="localVolunteer.email"
@@ -49,7 +50,7 @@
         <!-- Status Field -->
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-1">
-            Status *
+            Status 
           </label>
           <select
             v-model="localVolunteer.status"
@@ -76,8 +77,9 @@
           <input
             v-model.number="localVolunteer.tasksCompleted"
             type="number"
-            min="0"
-            placeholder="Number of tasks completed"
+            step="1"
+            min="1"
+            placeholder="Number of tasks completed" 
             :class="[
               'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500',
               errors.tasksCompleted ? 'border-red-500' : 'border-gray-300'
@@ -97,7 +99,8 @@
           <input
             v-model.number="localVolunteer.eventsAttended"
             type="number"
-            min="0"
+            step="1"
+            min="1"
             placeholder="Number of events attended"
             :class="[
               'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500',
@@ -115,14 +118,14 @@
           <button
             type="submit"
             :disabled="isSubmitting"
-            class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+            class="bg-blue-600 hover:bg-blue-700 transition-colors text-white rounded-lg px-2"
           >
             {{ isSubmitting ? 'Saving...' : (volunteer.id ? 'Update' : 'Save') }}
           </button>
           <button
             type="button"
             @click="$emit('cancel')"
-            class="text-gray-600 hover:text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors"
+            class="bg-red-600 hover:bg-red-700 transition-colors text-white rounded-lg px-2"
           >
             Cancel
           </button>
@@ -273,4 +276,7 @@ async function onSubmit() {
   }
 }
 </script>
+
+
+
 

@@ -120,13 +120,13 @@
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
                 <button
                   @click="$emit('edit', donation)"
-                  class="text-blue-600 hover:text-blue-900 transition-colors"
+                  class="bg-blue-400 hover:bg-blue-500 transition-colors text-white rounded-lg px-2"
                 >
                   Edit
                 </button>
                 <button
                   @click="$emit('delete', donation.id)"
-                  class="text-red-600 hover:text-red-900 transition-colors"
+                  class="bg-red-400 hover:bg-red-500 transition-colors text-white rounded-lg px-2"
                 >
                   Delete
                 </button>
