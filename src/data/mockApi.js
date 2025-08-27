@@ -154,30 +154,30 @@
 // src/data/mockApi.js
 import axios from 'axios'
 
-const API_BASE = 'http://localhost/capstone4-mvc/public/Volunteers'
+const Api = 'http://localhost/capstone4-mvc/public/Volunteers'
 
 export const fetchAllVolunteers = async () => {
-  const res = await axios.get(API_BASE)
+  const res = await axios.get(Api)
   return res.data
 }
 
 export const addVolunteer = async (volunteer) => {
-  const res = await axios.post(API_BASE, volunteer)
+  const res = await axios.post(Api, volunteer)
   return res.data
 }
 
 export const updateVolunteer = async (volunteer) => {
-  const res = await axios.put(`${API_BASE}/?`, volunteer)
+  const res = await axios.put(`${Api}/?`, volunteer)
   return res.data
 }
 
 export const softDeleteVolunteer = async (id) => {
-  const res = await axios.delete(`${API_BASE}/?id=${id}`)
+  const res = await axios.delete(`${Api}/?id=${id}`)
   return res.data
 }
 
 export const restoreVolunteer = async (id) => {
-  const res = await axios.patch(`${API_BASE}/restore/?id=${id}`)
+  const res = await axios.patch(`${Api}/restore/?id=${id}`)
   return res.data
 }
 

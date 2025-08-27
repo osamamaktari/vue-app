@@ -50,7 +50,7 @@ const toast = ref({ show: false, message: '', type: 'success' });
 async function fetchDonations() {
   try {
     // تم كتابة المسار '/api' مباشرة هنا
-    const response = await axios.get('http://localhost/capstone4-mvc/public//donors');
+    const response = await axios.get('http://localhost/capstone4-mvc/public/donors');
     donations.value = response.data.filter(d => d.deleted_at === null);
   } catch (error) {
     console.error('Error fetching donations:', error);

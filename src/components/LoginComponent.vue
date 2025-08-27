@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <div class="min-h-screen flex items-center justify-center bg-gray-100">
 
     <div class="absolute inset-0 bg-[url('https://source.unsplash.com/random/1920x1080/?technology')] bg-cover bg-center"></div>
@@ -39,4 +39,4 @@
       </button>
     </form>
   </div>
-</template>
+</template> -->
