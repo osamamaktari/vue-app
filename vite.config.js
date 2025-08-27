@@ -24,13 +24,17 @@ export default defineConfig({
    
       '/api': {
     
-        target: 'http://localhost/capstone4-mvc/public',
+        target: 'http://localhost',
     
         changeOrigin: true,
  
-        rewrite: (path ) => path.replace(/^\/api/, ''),
+         rewrite: (path ) => path.replace(/^\/api/, '/capstone4-mvc/public'),
       },
     }
   }
 
 })
+
+
+
+

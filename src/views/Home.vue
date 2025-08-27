@@ -48,7 +48,7 @@
         </main>
 </template>
 
-<script>
+<!-- <script>
 import CardStatsComponent from '@/components/CardStatsComponent.vue';
 import RecentSummaryComponent from '@/components/RecentSummaryComponent.vue';
 export default {
@@ -60,4 +60,43 @@ export default {
       sidebarOpen: true
     };
 }};
+</script> -->
+
+
+<script setup>
+import { onMounted } from 'vue';
+import axios from 'axios';
+import { ref } from 'vue';
+import CardStatsComponent from '@/components/CardStatsComponent.vue';
+import RecentSummaryComponent from '@/components/RecentSummaryComponent.vue';
+
+const sidebarOpen = ref(true);
+
+//token fech and store
+const fetchAndStoreToken = async () => {
+
+  if (localStorage.getItem('jwt_token')) {
+    console.log('JWT Token already exists.');
+    return;
+  }
+
+  try {
+ 
+    const response = await axios.get('/api/generate-token');
+    if (response.data.success && response.data.token) {
+
+      localStorage.setItem('jwt_token', response.data.token);
+      console.log('JWT Token has been generated and stored.');
+    }
+  } catch (error) {
+    console.error('Could not fetch JWT Token:', error);
+  }
+};
+
+onMounted(() => {
+
+  fetchAndStoreToken();
+});
+
 </script>
+
