@@ -4,7 +4,7 @@
     <div class="overflow-x-auto">
       <table class="min-w-full bg-white border border-gray-200 rounded-xl shadow-sm">
         <thead>
-          <tr class="bg-gray-100 text-gray-700 text-left">
+          <tr class=" text-gray-700 text-left bg-gray-50">
             <th class="py-3 px-4">Name</th>
             <th class="py-3 px-4">Status</th>
             <th class="py-3 px-4">Budget</th>
@@ -14,7 +14,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="project in projects" :key="project.id" class="border-t">
+          <tr v-for="project in projects" :key="project.id" >
             <td class="py-3 px-4 font-medium">{{ project.name }}</td>
             <td class="py-3 px-4">
               <span :class="statusClass(project.status)">{{ project.status }}</span>
@@ -23,7 +23,7 @@
             <td class="py-3 px-4">{{ project.impact }}</td>
             <td class="py-3 px-4">
               <div class="w-full bg-gray-200 rounded-full h-3">
-                <div class="bg-purple-600 h-3 rounded-full" :style="`width: ${project.progress}%`"></div>
+                <div class="bg-blue-600 h-3 rounded-full" :style="`width: ${project.progress}%`"></div>
               </div>
               <span class="text-sm text-gray-600">{{ project.progress }}%</span>
             </td>
@@ -37,14 +37,22 @@
   </div>
 </template>
 
+
+
 <script setup>
+
 import { ref, onMounted } from 'vue'
-import data from '../data/projects.json' // Adjust the path as necessary
+import axios from 'axios'
 
 const projects = ref([])
 
-onMounted(() => {
-  projects.value = data
+onMounted(async () => {
+  try {
+    const response = await axios.get('http://localhost/capstone4-mvc/public/projects')
+    projects.value = response.data
+  } catch (error) {
+    console.error('Error loading projects:', error)
+  }
 })
 
 function statusClass(status) {
@@ -55,3 +63,4 @@ function statusClass(status) {
   }
 }
 </script>
+

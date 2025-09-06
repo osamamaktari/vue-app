@@ -1,26 +1,8 @@
 <template>
 	<div
-		class="bg-purple-900 border-b border-gray-200 px-4 py-2 flex items-center justify-between w-full shadow-sm sticky top-0 z-50"
+		class="bg-blue-900 border-b border-gray-200 px-4 py-2 flex items-center justify-between w-full shadow-sm sticky top-0 z-50"
 	>
-		<!-- Left: Notification Icon -->
-		<div class="flex items-center text-white hover:text-gray-200">
-			<button>
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					class="w-6 h-6"
-					fill="none"
-					viewBox="0 0 24 24"
-					stroke="currentColor"
-				>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="1.5"
-						d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
-					/>
-				</svg>
-			</button>
-		</div>
+		
 
 		<!-- Middle: Search input -->
 		<div class="flex-1 max-w-md mx-4">
@@ -28,7 +10,7 @@
 				<input
 					type="text"
 					placeholder="Search..."
-					class="placeholder-gray-300 w-full pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:ring-1 focus:ring-gray-300 focus:outline-none"
+					class="placeholder-gray-50 w-full pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:ring-1 focus:ring-gray-300 focus:outline-none"
 				/>
 				<div
 					class="absolute inset-y-0 left-0 flex items-center pl-2 text-gray-400"
@@ -53,7 +35,7 @@
 
 		<!-- Right: Icon with text under -->
 
-		<div class="flex flex-row gap-5">
+		<div class="flex flex-row items-center gap-4">
 			<!-- darkmode icon-->
 			<div class="items-center text-white hover:text-gray-200">
 				<button>
@@ -73,6 +55,25 @@
 					</svg>
 				</button>
 			</div>
+			<!-- Left: Notification Icon -->
+		<div class="flex items-center text-white hover:text-gray-200">
+			<button>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					class="w-6 h-6"
+					fill="none"
+					viewBox="0 0 24 24"
+					stroke="currentColor"
+				>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="1.5"
+						d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+					/>
+				</svg>
+			</button>
+		</div>
 			<!-- Admin icon -->
 			<div class="flex flex-col text-white hover:text-gray-200">
 				<button>

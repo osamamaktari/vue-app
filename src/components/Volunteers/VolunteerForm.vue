@@ -9,105 +9,74 @@
         <!-- Name Field -->
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-1">
-            Name *
+            Name 
           </label>
           <input
             v-model="localVolunteer.name"
             type="text"
             placeholder="Enter volunteer name"
-            :class="[
-              'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500',
-              errors.name ? 'border-red-500' : 'border-gray-300'
-            ]"
-            @input="clearError('name')"
+            :class="[errors.name ? 'border-red-500' : 'border-gray-300', 'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500']"
+            @input="clearError('name'), localVolunteer.name = localVolunteer.name.replace(/[0-9]/g, '')"
           />
-          <p v-if="errors.name" class="text-red-500 text-sm mt-1">
-            {{ errors.name }}
-          </p>
+          <p v-if="errors.name" class="text-red-500 text-sm mt-1">{{ errors.name }}</p>
         </div>
 
         <!-- Email Field -->
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">
-            Email *
-          </label>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
           <input
             v-model="localVolunteer.email"
             type="email"
             placeholder="Enter email address"
-            :class="[
-              'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500',
-              errors.email ? 'border-red-500' : 'border-gray-300'
-            ]"
+            :class="[errors.email ? 'border-red-500' : 'border-gray-300', 'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500']"
             @input="clearError('email')"
           />
-          <p v-if="errors.email" class="text-red-500 text-sm mt-1">
-            {{ errors.email }}
-          </p>
+          <p v-if="errors.email" class="text-red-500 text-sm mt-1">{{ errors.email }}</p>
         </div>
 
         <!-- Status Field -->
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">
-            Status *
-          </label>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
           <select
             v-model="localVolunteer.status"
-            :class="[
-              'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500',
-              errors.status ? 'border-red-500' : 'border-gray-300'
-            ]"
+            :class="[errors.status ? 'border-red-500' : 'border-gray-300', 'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500']"
             @change="clearError('status')"
           >
             <option disabled value="">Select Status</option>
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
           </select>
-          <p v-if="errors.status" class="text-red-500 text-sm mt-1">
-            {{ errors.status }}
-          </p>
+          <p v-if="errors.status" class="text-red-500 text-sm mt-1">{{ errors.status }}</p>
         </div>
 
         <!-- Tasks Completed Field -->
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">
-            Tasks Completed
-          </label>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Tasks Completed</label>
           <input
             v-model.number="localVolunteer.tasksCompleted"
             type="number"
+            step="1"
             min="0"
             placeholder="Number of tasks completed"
-            :class="[
-              'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500',
-              errors.tasksCompleted ? 'border-red-500' : 'border-gray-300'
-            ]"
+            :class="[errors.tasksCompleted ? 'border-red-500' : 'border-gray-300', 'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500']"
             @input="clearError('tasksCompleted')"
           />
-          <p v-if="errors.tasksCompleted" class="text-red-500 text-sm mt-1">
-            {{ errors.tasksCompleted }}
-          </p>
+          <p v-if="errors.tasksCompleted" class="text-red-500 text-sm mt-1">{{ errors.tasksCompleted }}</p>
         </div>
 
         <!-- Events Attended Field -->
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">
-            Events Attended
-          </label>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Events Attended</label>
           <input
             v-model.number="localVolunteer.eventsAttended"
             type="number"
+            step="1"
             min="0"
             placeholder="Number of events attended"
-            :class="[
-              'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500',
-              errors.eventsAttended ? 'border-red-500' : 'border-gray-300'
-            ]"
+            :class="[errors.eventsAttended ? 'border-red-500' : 'border-gray-300', 'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500']"
             @input="clearError('eventsAttended')"
           />
-          <p v-if="errors.eventsAttended" class="text-red-500 text-sm mt-1">
-            {{ errors.eventsAttended }}
-          </p>
+          <p v-if="errors.eventsAttended" class="text-red-500 text-sm mt-1">{{ errors.eventsAttended }}</p>
         </div>
 
         <!-- Action Buttons -->
@@ -115,15 +84,11 @@
           <button
             type="submit"
             :disabled="isSubmitting"
-            class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+            class="bg-blue-400 hover:bg-blue-500 transition-colors text-white rounded-lg px-5"
           >
             {{ isSubmitting ? 'Saving...' : (volunteer.id ? 'Update' : 'Save') }}
           </button>
-          <button
-            type="button"
-            @click="$emit('cancel')"
-            class="text-gray-600 hover:text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors"
-          >
+          <button type="button" @click="$emit('cancel')" class="bg-red-400 hover:bg-red-500 transition-colors text-white rounded-lg px-2">
             Cancel
           </button>
         </div>
@@ -143,14 +108,13 @@ const props = defineProps({
       name: '',
       email: '',
       status: '',
-      tasksCompleted: '',
-      eventsAttended: ''
+      tasksCompleted: 0,
+      eventsAttended: 0
     })
   }
 })
 
 const emit = defineEmits(['submit', 'cancel'])
-
 const isSubmitting = ref(false)
 
 const localVolunteer = reactive({
@@ -170,7 +134,6 @@ const errors = reactive({
   eventsAttended: ''
 })
 
-// Sync when props.volunteer changes
 watch(
   () => props.volunteer,
   (newVal) => {
@@ -184,93 +147,28 @@ watch(
   { immediate: true, deep: true }
 )
 
-function clearError(field) {
-  errors[field] = ''
-}
-
-function clearAllErrors() {
-  Object.keys(errors).forEach(key => {
-    errors[key] = ''
-  })
-}
+function clearError(field) { errors[field] = '' }
+function clearAllErrors() { Object.keys(errors).forEach(key => errors[key] = '') }
 
 function validateForm() {
   let isValid = true
   clearAllErrors()
-  
-  // Validate name
-  if (!localVolunteer.name || localVolunteer.name.trim() === '') {
-    errors.name = 'Name is required'
-    isValid = false
-  } else if (localVolunteer.name.trim().length < 2) {
-    errors.name = 'Name must be at least 2 characters'
-    isValid = false
-  } else if (localVolunteer.name.trim().length > 50) {
-    errors.name = 'Name cannot exceed 50 characters'
-    isValid = false
-  }
-  
-  // Validate email
-  if (!localVolunteer.email || localVolunteer.email.trim() === '') {
-    errors.email = 'Email is required'
-    isValid = false
-  } else {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailRegex.test(localVolunteer.email.trim())) {
-      errors.email = 'Please enter a valid email address'
-      isValid = false
-    }
-  }
-  
-  // Validate status
-  if (!localVolunteer.status) {
-    errors.status = 'Status is required'
-    isValid = false
-  }
-  
-  // Validate tasks completed
-  if (localVolunteer.tasksCompleted < 0) {
-    errors.tasksCompleted = 'Tasks completed cannot be negative'
-    isValid = false
-  } else if (localVolunteer.tasksCompleted > 1000) {
-    errors.tasksCompleted = 'Tasks completed cannot exceed 1000'
-    isValid = false
-  }
-  
-  // Validate events attended
-  if (localVolunteer.eventsAttended < 0) {
-    errors.eventsAttended = 'Events attended cannot be negative'
-    isValid = false
-  } else if (localVolunteer.eventsAttended > 100) {
-    errors.eventsAttended = 'Events attended cannot exceed 100'
-    isValid = false
-  }
-  
+
+  if (!localVolunteer.name.trim()) { errors.name = 'Name is required'; isValid=false }
+  if (!localVolunteer.email.trim()) { errors.email = 'Email is required'; isValid=false }
+  if (!localVolunteer.status) { errors.status = 'Status is required'; isValid=false }
+  if (localVolunteer.tasksCompleted < 0) { errors.tasksCompleted = 'Cannot be negative'; isValid=false }
+  if (localVolunteer.eventsAttended < 0) { errors.eventsAttended = 'Cannot be negative'; isValid=false }
+
   return isValid
 }
 
 async function onSubmit() {
-  if (!validateForm()) {
-    return
-  }
-  
+  if (!validateForm()) return
   isSubmitting.value = true
-  
+
   try {
-    // Format the data before emitting
-    const formattedData = {
-      id: localVolunteer.id,
-      name: localVolunteer.name.trim(),
-      email: localVolunteer.email.trim().toLowerCase(),
-      status: localVolunteer.status,
-      tasksCompleted: Number(localVolunteer.tasksCompleted) || 0,
-      eventsAttended: Number(localVolunteer.eventsAttended) || 0
-    }
-    
-    emit('submit', formattedData)
-  } finally {
-    isSubmitting.value = false
-  }
+    emit('submit', { ...localVolunteer, tasksCompleted:Number(localVolunteer.tasksCompleted), eventsAttended:Number(localVolunteer.eventsAttended) })
+  } finally { isSubmitting.value = false }
 }
 </script>
-

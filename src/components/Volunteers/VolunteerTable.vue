@@ -2,7 +2,7 @@
   <div class="space-y-6">
     <!-- Header and Controls -->
     <div class="bg-white p-6 rounded-xl shadow-sm">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-10">
         <!-- Search -->
         <div class="flex-1 max-w-md">
           <input
@@ -17,7 +17,7 @@
         <div class="flex flex-col sm:flex-row gap-3">
           <select 
             v-model="filterStatus" 
-            class="border border-gray-300 px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="border border-gray-300  w-27 h-7 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="">All Statuses</option>
             <option value="active">Active</option>
@@ -26,7 +26,7 @@
           
           <select 
             v-model="viewMode" 
-            class="border border-gray-300 px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="border border-gray-300 w-37 h-7 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="active">Active Volunteers</option>
             <option value="deleted">Deleted Volunteers</option>
@@ -35,7 +35,7 @@
           
           <button
             @click="$emit('new')"
-            class="bg-purple-800 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-colors flex items-center space-x-2"
+            class="bg-blue-800 text-white px-6  rounded-full hover:bg-blue-700 transition-colors flex items-center space-x-2"
           >
            
             <span>Add Volunteer</span>
@@ -138,19 +138,19 @@
                 <template v-if="!volunteer.isDeleted">
                   <button
                     @click="$emit('edit', volunteer)"
-                    class="text-blue-600 hover:text-blue-900 transition-colors"
+                    class="bg-blue-400 hover:bg-blue-500 transition-colors text-white rounded-lg px-2"
                   >
                     Edit
                   </button>
                   <button
                     @click="$emit('delete', volunteer.id)"
-                    class="text-red-600 hover:text-red-900 transition-colors"
+                    class="bg-red-400 hover:bg-red-500 transition-colors text-white rounded-lg px-2"
                   >
                     Delete
                   </button>
                   <button
                     @click="$emit('send-email', volunteer)"
-                    class="text-green-600 hover:text-green-900 transition-colors"
+                    class="bg-green-400 hover:bg-green-500 transition-colors text-white rounded-lg px-2"
                   >
                     Email
                   </button>

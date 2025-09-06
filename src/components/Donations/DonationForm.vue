@@ -8,7 +8,7 @@
       <form @submit.prevent="onSubmit" class="space-y-3">
         <!-- Donor Name -->
         <div>
-          <input
+          <input 
             v-model="localForm.donor"
             type="text"
             placeholder="Donor Name"
@@ -16,7 +16,7 @@
               'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500',
               errors.donor ? 'border-red-500' : 'border-gray-300'
             ]"
-            @input="clearError('donor')"
+            @input="clearError('donor') , localForm.donor = localForm.donor.replace(/[0-9]/g, '')"
           />
           <p v-if="errors.donor" class="text-red-500 text-sm mt-1">
             {{ errors.donor }}
@@ -29,8 +29,8 @@
             v-model="localForm.amount"
             type="number"
             placeholder="Amount"
-            min="0.01"
-            step="0.01"
+            min="1"
+            step="1"
             :class="[
               'w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500',
               errors.amount ? 'border-red-500' : 'border-gray-300'
@@ -102,14 +102,14 @@
         <div class="flex justify-between pt-4">
           <button
             type="submit"
-            class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+            class="bg-blue-600 hover:bg-blue-700 transition-colors text-white rounded-lg px-5 "
           >
             {{ localForm.id ? 'Update' : 'Save' }}
           </button>
           <button
             type="button"
             @click="$emit('cancel')"
-            class="text-gray-600 hover:text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors"
+            class="bg-red-600 hover:bg-red-700 transition-colors text-white rounded-lg px-2 transition-colors"
           >
             Cancel
           </button>

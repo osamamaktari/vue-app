@@ -3,7 +3,7 @@
     <div
       v-if="show"
       :class="[
-        'fixed top-4 right-4 z-[9999] px-6 py-3 rounded-lg shadow-lg text-white font-medium',
+        'fixed top-4 right-4 z-[9999] px-6 py-3 rounded-lg shadow-lg text-black font-medium',
         'max-w-sm break-words',
         toastClasses
       ]"
@@ -38,7 +38,7 @@ const props = defineProps({
 const toastClasses = computed(() => {
   switch (props.type) {
     case 'success':
-      return 'bg-green-500'
+      return 'bg-white'
     case 'error':
       return 'bg-red-500'
     case 'warning':
@@ -46,7 +46,7 @@ const toastClasses = computed(() => {
     case 'info':
       return 'bg-blue-500'
     default:
-      return 'bg-green-500'
+      return 'bg-white'
   }
 })
 

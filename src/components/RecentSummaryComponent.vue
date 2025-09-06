@@ -30,7 +30,7 @@
       <li
         v-for="item in filteredList"
         :key="item.id"
-        class="border-l-4 pl-4 border-purple-500"
+        class="border-l-4 pl-4 border-blue-500"
       >
         <p class="text-gray-700 font-medium">{{ item.title }}</p>
         <p class="text-sm text-gray-500">{{ formatDate(item.date) }}</p>
@@ -64,14 +64,14 @@ function tabClass(tab) {
   return [
     'px-4 py-1 rounded-full text-sm font-medium transition-all',
     activeTab.value === tab
-      ? 'bg-purple-600 text-white'
+      ? 'bg-blue-600 text-white'
       : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
   ]
 }
 
 onMounted(async () => {
   try {
-    const response = await axios.get('/recent-data.json') 
+    const response = await axios.get('http://localhost/capstone4-mvc/public/EventsDonations') 
     data.value = response.data
   } catch (error) {
     console.error('Failed to fetch data:', error)
